@@ -41,3 +41,52 @@ function saveForm(){
     } 
 
 }
+
+import { createPetOwner } from "./petOwnerFactory.js";
+
+let globalState = {
+    ownerName: '',
+    ownerCity: '',
+    email: '',
+    phone: '',
+    city: '',
+    zip: '',
+    petName: '',
+    petType: '',
+
+
+};
+
+document.getElementById("submitBtn").addEventListener("click", function(event){
+
+    globalState.ownerName = document.getElementById("ownerName").value;
+    globalState.ownerCity = document.getElementById("ownerCity").value;
+    globalState.email = document.getElementById("email").value;
+    globalState.phone = document.getElementById("phone").value;
+    globalState.city = document.getElementById("city").value;
+    globalState.zip = document.getElementById("zip").value;
+    globalState.petName = document.getElementById("petName").value;
+    globalState.petType = document.getElementById("petType").value;
+
+    if (!globalState.ownerName || !globalState.email || !globalState.phone || !globalState.city || !globalState.zip || !globalState.petName || !globalState.petType) {  
+        alert("Please fill in all required fields.");
+        return;
+    }
+      const petowner = createPetOwner(
+        globalState.ownerName,
+        globalState.ownerCity,
+        globalState.email,
+        globalState.phone,
+        globalState.city,
+        globalState.zip,
+        globalState.petName,
+        globalState.petType
+    );
+
+    petowner.status();
+    petowner.render();
+
+    document.getElementById("petform").style.display = "none";
+});
+
+
