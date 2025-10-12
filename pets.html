@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pet Manager</title>
+
+</head>
+<body class="container mt-5">
+
+  <h2 class="mb-4">Create a Pet</h2>
+
+  <form id="petForm" class="d-flex flex-wrap gap-3">
+    <input type="text" id="petName" class="form-control" placeholder=""pet Name" >
+    <input type="number" id="petName" class="form-control" placeholder="pet age" >
+    <select id="petSpecies" class="form-select">
+
+    <div class="mb-3">
+      <label for="petName" class="form-label">Pet Name</label>
+      <input type="text" id="petName" class="form-control" />
+    </div>
+    <div class="mb-3">
+      <label for="petAge" class="form-label">Pet Age</label>
+      <input type="number" id="petAge" class="form-control" />
+    </div>
+    <div class="mb-3">
+      <label for="petSpecies" class="form-label">Species</label>
+      <select id="petSpecies" class="form-select">
+        <option value="">Select species</option>
+        <option value="Dog">Dog</option>
+        <option value="Cat">Cat</option>
+        <option value="Fish">Fish</option>
+      </select>
+    </div>
+    <button type="button" id="createPetBtn" class="btn btn-primary">Create Pet</button>
+  </form>
+  <div id="petsContainer" class="d-flex fex-wrap"> </div>
+  <script src="petCreator.js"></script>
+  <script src="pets.js"></script>
+</body>
+</html>
+
