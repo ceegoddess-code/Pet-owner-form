@@ -43,17 +43,17 @@ const state = {
 
 // Test pet for HTML proof
 const testPet = createPet("Hello", 2, "Cat");
-console.log(testPet.html()); // ✅ Proof of life: logs HTML
+console.log(testPet.html());
 
 // Render function
 function renderPets() {
   let html = "";
   state.pets.forEach(pet => {
     const petHTML = pet.html();
-    console.log(petHTML); // ✅ Proof of life: log each pet's HTML
+    console.log(petHTML); 
     html += petHTML;
   });
-  console.log("Aggregated HTML:", html); // ✅ Proof of life: log full HTML
+  console.log("Aggregated HTML:", html); 
   return html;
 }
 
@@ -75,5 +75,18 @@ document.getElementById("createPetBtn").addEventListener("click", function () {
   const petsHTML = renderPets(); 
   console.log("Rendering pets to page..."); 
   document.getElementById("petsContainer").innerHTML = petsHTML; 
+});
+
+    // pets.js
+document.getElementById("addPetBtn").addEventListener("click", function () {
+  const name = document.getElementById("petName").value;
+  const age = parseInt(document.getElementById("petAge").value);
+  const species = document.getElementById("petSpecies").value;
+
+  const newPet = createPet(name, age, species);
+  state.pets.push(newPet);
+  savePets(); // Save updated pets array
+
+  console.table(state.pets);
 });
 

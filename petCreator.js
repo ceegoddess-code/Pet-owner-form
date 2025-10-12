@@ -79,4 +79,27 @@ function createPet(name, age, species) {
     }
   };
 }
-  
+    function createPet(name, age, species) {
+      return {
+        name,
+        age,
+        species,
+        happiness: 50,
+        energy: 51,
+        play() {
+          this.happiness += 10;
+          this.energy -= 15;
+          return '${this.name} played! Happiness: ${this.happiness}, Energy: ${this.energy}';
+    
+        }
+          feed() }
+            this.energy += 20;
+            return '${this.name} was fed. Energy: ${this.energy}';
+
+      },
+          status() {
+            console.log('${this.name} (${this.species}) Happiness: ${this.happiness}, Energy: ${this.energy}');
+            
+          }
+      }
+    }
